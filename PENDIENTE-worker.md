@@ -17,20 +17,19 @@ Requisitos: Node.js instalado y acceso a la cuenta de Cloudflare donde está el 
    git checkout claude/acupuntura-laura-repo-vjyqqc   # o main si el PR #1 ya está fusionado
    ```
 
-2. Inicia sesión en Cloudflare y averigua el nombre del worker:
+2. Inicia sesión en Cloudflare y comprueba el worker:
 
    ```sh
    npx wrangler login
-   npx wrangler deployments list --name <nombre-del-worker>   # comprueba que existe
+   npx wrangler deployments list --name acupunturalaura   # comprueba que existe
    ```
 
-   Si no sabes el nombre: panel de Cloudflare → *Workers & Pages* → busca el que tiene
-   el dominio `acupunturalaura.es` en *Settings → Domains & Routes*.
+   El worker se llama **`acupunturalaura`** (panel de Cloudflare → *Workers & Pages*).
 
 3. Descarga el código y la configuración del worker en una carpeta aparte:
 
    ```sh
-   npx wrangler init --from-dash <nombre-del-worker> ../worker-acupunturalaura
+   npx wrangler init --from-dash acupunturalaura ../worker-acupunturalaura
    ```
 
 4. Copia al repo lo que haya traído (normalmente `src/`, `wrangler.toml` o
