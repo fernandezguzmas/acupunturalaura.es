@@ -275,3 +275,19 @@ body.has-consent-banner{padding-bottom:var(--consent-height,260px)}
 .legal-links .analytics-settings{display:inline-flex;align-items:center;margin:0;min-height:44px;padding:2px;font-size:inherit;color:rgba(255,255,255,.76)}
 .legal-links .analytics-settings:hover{color:#fff}
 @media(max-width:620px){.footer-contacts{justify-content:flex-start}.footer-credit{text-align:left}}
+
+/* Accent colour (ochre) to highlight important content: <strong>, <mark> or class="destacado" */
+:root{--accent:#c8913a;--accent-ink:#8a5a14;--accent-soft:#f5e2bd}
+strong,mark,.destacado{color:inherit;background:linear-gradient(transparent 58%,var(--accent-soft) 58%);padding:0 .12em;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.texto-destacado{color:var(--accent-ink);font-weight:600}
+.contact-card strong,.contact-card mark,.contact-card .destacado,footer strong{background:none;color:var(--accent);padding:0}
+
+/* Floating WhatsApp button */
+.wa-float{position:fixed;z-index:90;right:20px;bottom:20px;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 22px 0 16px;border-radius:999px;background:var(--deep2);color:#fff;border:2px solid var(--accent);box-shadow:0 10px 26px rgba(23,39,31,.28);font:600 .95rem/1 system-ui,sans-serif;text-decoration:none;transition:transform .18s,background-color .18s,bottom .25s}
+.wa-float:hover{background:var(--deep);transform:translateY(-2px)}
+.wa-float:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wa-float-icon{width:26px;height:26px;fill:currentColor;flex:0 0 26px}
+body.has-consent-banner .wa-float{bottom:calc(var(--consent-height,0px) + 16px)}
+@media(max-width:620px){.wa-float{right:16px;bottom:16px;width:58px;height:58px;padding:0;justify-content:center}.wa-float-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.wa-float-icon{width:30px;height:30px;flex-basis:30px}}
+@media(prefers-reduced-motion:reduce){.wa-float{transition:none}.wa-float:hover{transform:none}}
+@media print{.wa-float{display:none}}
