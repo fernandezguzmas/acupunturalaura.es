@@ -13,6 +13,9 @@ const all = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim()
 let urls = all;
 let reason = 'todas las URLs del sitemap';
 try {
+  // Workers Builds clona sin historial: traemos el commit anterior para poder comparar.
+  try { execSync('git rev-parse -q --verify HEAD~1', { stdio: 'ignore' }); }
+  catch { execSync('git fetch -q --deepen=1', { stdio: 'ignore' }); }
   const changed = execSync('git diff --name-only HEAD~1 HEAD -- public', { encoding: 'utf8' })
     .split('\n').filter(Boolean);
   const global = changed.some((f) => /\.(css|js)$|_headers$|sitemap\.xml$|\/[0-9a-f]{32}\.txt$/.test(f));
@@ -41,5 +44,5 @@ try {
   console.log(`IndexNow: ${urls.length} URL(s) enviadas (${reason}) -> HTTP ${res.status}`);
   if (!res.ok) console.log(await res.text());
 } catch (err) {
-  console.log('IndexNow: error al enviar (el despliegue no se ve afectado):', err.message);
+  console.log(`IndexNow: error al enviar ${urls.length} URL(s) (${reason}); el despliegue no se ve afectado:`, err.message);
 }
