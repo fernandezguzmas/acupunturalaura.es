@@ -266,3 +266,12 @@ body.has-consent-banner{padding-bottom:var(--consent-height,260px)}
 .location-card .btn{margin-top:12px}
 .contact-directions{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.2em;font-weight:600}
 @media(max-width:900px){.consent-banner{padding:16px;flex-direction:column;align-items:stretch;gap:12px}.consent-actions{display:grid;grid-template-columns:1fr 1fr}.consent-actions .btn{white-space:normal;padding:10px}}
+
+/* Footer credit + legal links and analytics settings on one line */
+.footer-contacts{justify-content:flex-end}
+.footer-credit{flex-basis:100%;text-align:right;color:rgba(255,255,255,.6);font-size:.74rem;text-decoration:none;line-height:1.4}
+.footer-credit span{text-decoration:underline;text-underline-offset:3px}
+.footer-credit:hover{color:#fff}
+.legal-links .analytics-settings{display:inline-flex;align-items:center;margin:0;min-height:44px;padding:2px;font-size:inherit;color:rgba(255,255,255,.76)}
+.legal-links .analytics-settings:hover{color:#fff}
+@media(max-width:620px){.footer-contacts{justify-content:flex-start}.footer-credit{text-align:left}}
