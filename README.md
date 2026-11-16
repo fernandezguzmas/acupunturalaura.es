@@ -21,3 +21,9 @@ Cada push a `main` despliega automáticamente vía Cloudflare Workers Builds.
 Despliegue manual: `npx wrangler deploy`.
 
 Al cambiar `assets/style.css` o `assets/site.js`, sube el parámetro `?v=` en los HTML para invalidar la caché.
+
+## IndexNow
+
+Tras cada despliegue, Workers Builds ejecuta `node scripts/indexnow.mjs`, que notifica a IndexNow
+(Bing, Yandex, Seznam…) las páginas cambiadas en el último commit (o todo el sitemap si cambian
+CSS/JS/sitemap). La clave está publicada en `public/142e210050fd1a3952e14df1dad0d6d6.txt`.
