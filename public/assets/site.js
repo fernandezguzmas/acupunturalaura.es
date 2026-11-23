@@ -117,7 +117,7 @@
     let url;
     try { url = new URL(raw, location.href); } catch (_) { return; }
     let name, method;
-    if (url.hostname === 'wa.me') { name = 'click_whatsapp'; method = 'whatsapp'; }
+    if (url.hostname === 'wa.me' || url.hostname === 'api.whatsapp.com') { name = 'click_whatsapp'; method = 'whatsapp'; }
     else if (url.protocol === 'tel:') { name = 'click_phone'; method = 'phone'; }
     else if (['www.google.com','google.com','maps.google.com'].includes(url.hostname) && /^\/maps(?:\/|$)/.test(url.pathname)) {
       name = anchor.dataset.analyticsEvent === 'view_reviews' ? 'view_reviews' : 'click_maps'; method = 'maps';
