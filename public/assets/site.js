@@ -122,9 +122,11 @@
     else if (['www.google.com','google.com','maps.google.com'].includes(url.hostname) && /^\/maps(?:\/|$)/.test(url.pathname)) {
       name = anchor.dataset.analyticsEvent === 'view_reviews' ? 'view_reviews' : 'click_maps'; method = 'maps';
     } else return;
-    const placement = anchor.closest('header') ? 'header' : anchor.closest('footer') ? 'footer' : anchor.closest('#contacto') ? 'contact' : anchor.closest('.hero') ? 'hero' : 'content';
+    const placement = anchor.closest('header') ? 'header' : anchor.closest('footer') ? 'footer' : anchor.closest('.mobile-cta') ? 'mobile_bar' : anchor.classList.contains('wa-float') ? 'floating' : anchor.closest('#contacto') ? 'contact' : anchor.closest('.hero') ? 'hero' : 'content';
+    // Service slug (from <body data-service>) is a page category, never clinical information.
+    const service = document.body.dataset.service || 'general';
     // Do not send phone numbers, WhatsApp message text, query strings, names or clinical information.
-    window.gtag('event', name, {contact_method:method,link_placement:placement,page_path:location.pathname,page_language:document.documentElement.lang});
+    window.gtag('event', name, {contact_method:method,link_placement:placement,service:service,page_path:location.pathname,page_language:document.documentElement.lang});
   });
   const saved = readChoice();
   if (saved) {
