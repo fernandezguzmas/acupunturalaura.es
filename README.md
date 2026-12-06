@@ -1,30 +1,37 @@
 # acupunturalaura.es
 
 Web estática de Laura Rodríguez – Centre d'Acupuntura i Quiromassatge (Tossa de Mar).
-Se sirve desde un Cloudflare Worker con *static assets*, desplegado automáticamente desde este repositorio.
+Se publica en **GitHub Pages** desde este repositorio (workflow `.github/workflows/pages.yml`).
+Hasta completar el cambio de DNS sigue activo también el Cloudflare Worker anterior (`wrangler.jsonc`).
 
 ## Estructura
 
 - `public/` – todo el sitio (HTML en es/ca/en/fr, `assets/`, `sitemap.xml`, `robots.txt`, `404.html`).
-- `public/_headers` – cabeceras HTTP (seguridad y caché de `/assets/*`).
-- `wrangler.jsonc` – configuración del Worker.
+- `public/_headers` – cabeceras HTTP para Cloudflare (GitHub Pages no las admite y no lo publica).
+- `wrangler.jsonc` – configuración del Worker de Cloudflare (se puede borrar tras la migración).
+- `scripts/pages-base-path.mjs` – solo para la vista previa en `*.github.io/acupunturalaura.es/`: añade el
+  prefijo a las rutas absolutas y marca las páginas como `noindex`. Con el dominio propio no hace nada.
 
 ## Desarrollo local
 
 ```bash
-npx wrangler dev
+npx serve public   # o: python3 -m http.server -d public
 ```
 
 ## Despliegue
 
-Cada push a `main` despliega automáticamente vía Cloudflare Workers Builds.
-Despliegue manual: `npx wrangler deploy`.
+Cada push a `main` ejecuta `.github/workflows/pages.yml`: pasa `scripts/check-seo.mjs` (si falla, no se
+publica), sube `public/` a GitHub Pages y, cuando la web ya se sirve desde `acupunturalaura.es`, avisa a IndexNow.
+Despliegue manual: pestaña *Actions* → *Publicar en GitHub Pages* → *Run workflow*.
+
+Pages sirve `/carpeta/` desde `carpeta/index.html`, redirige `/carpeta` → `/carpeta/` y usa `404.html`,
+igual que hacía el Worker, así que todas las URLs se conservan.
 
 Al cambiar `assets/style.css` o `assets/site.js`, sube el parámetro `?v=` en los HTML para invalidar la caché.
 
 ## IndexNow
 
-Tras cada despliegue, Workers Builds ejecuta `node scripts/indexnow.mjs`, que notifica a IndexNow
+Tras cada despliegue, el workflow de Pages ejecuta `node scripts/indexnow.mjs`, que notifica a IndexNow
 (Bing, Yandex, Seznam…) las páginas cambiadas en el último commit (o todo el sitemap si cambian
 CSS/JS/sitemap). La clave está publicada en `public/142e210050fd1a3952e14df1dad0d6d6.txt`.
 
