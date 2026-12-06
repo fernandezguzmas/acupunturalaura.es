@@ -1,5 +1,5 @@
 // Notifica a IndexNow (Bing, Yandex, Seznam, Naver…) las páginas cambiadas tras cada despliegue.
-// Se ejecuta en Cloudflare Workers Builds después de `wrangler deploy`. Nunca hace fallar el build.
+// Se ejecuta en el workflow de GitHub Pages tras desplegar. Nunca hace fallar el build.
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
@@ -13,7 +13,7 @@ const all = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim()
 let urls = all;
 let reason = 'todas las URLs del sitemap';
 try {
-  // Workers Builds clona sin historial: traemos el commit anterior para poder comparar.
+  // El checkout puede venir sin historial: traemos el commit anterior para poder comparar.
   try { execSync('git rev-parse -q --verify HEAD~1', { stdio: 'ignore' }); }
   catch { execSync('git fetch -q --deepen=1', { stdio: 'ignore' }); }
   const changed = execSync('git diff --name-only HEAD~1 HEAD -- public', { encoding: 'utf8' })

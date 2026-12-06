@@ -1,0 +1,75 @@
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2 # IndexNow compara con el commit anterior
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Comprobación SEO
+        run: node scripts/check-seo.mjs
+
+      - name: Configurar Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Preparar el sitio
+        run: |
+          mkdir -p _site
+          cp -R public/. _site/
+          # Exclusivos de Cloudflare: Pages no los usa.
+          rm -f _site/_headers
+          # Sin dominio propio la web va bajo /<repo>/: se ajustan rutas (solo vista previa).
+          node scripts/pages-base-path.mjs _site "${{ steps.pages.outputs.base_path }}"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Desplegar
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  indexnow:
+    needs: deploy
+    # Solo cuando la web ya se sirve desde acupunturalaura.es
+    if: startsWith(needs.deploy.outputs.page_url, 'https://acupunturalaura.es')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Avisar a IndexNow
+        run: node scripts/indexnow.mjs
