@@ -43,7 +43,7 @@ Antes de cada push, ejecuta:
 node scripts/check-seo.mjs
 ```
 
-Revisa las 81 páginas: title y description únicos, canonical, hreflang recíproco, un solo H1,
+Revisa las 85 páginas: title y description únicos, canonical, hreflang recíproco, un solo H1,
 JSON-LD válido y sin duplicados, imágenes con alt, enlaces internos, sitemap y que todas las
 páginas usen la misma versión `?v=` de CSS y JS. Sale con error si algo falla.
 
